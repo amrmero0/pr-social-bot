@@ -11,13 +11,13 @@
 التشغيل:
   1) اعمل بوت من BotFather وخد التوكن
   2) pip install playwright && playwright install chromium
-  3) سجل دخولك على pr.social مرة في المتصفح واحف�� الجلسة:
+  3) سجل دخولك على pr.social مرة في المتصفح واحفظ الجلسة:
          python pr_bot.py --save-login
      (هيفتح متصفح، سجل دخولك، وبعدين اقفل المتصفح - الجلسة هتتحفظ في state.json)
   4) ضع التوكن في المتغير TOKEN تحت أو في environment variable: TG_TOKEN
   5) python pr_bot.py
 
-ملاحظة: الموقة بيمنع البوتات، فالبوت ده للعرض/القراءة فقط - متعملش بيه ضغط آلي على الموقع.
+ملاحظة: الموقع بيمنع البوتات، فالبوت ده للعرض/القراءة فقط - متعملش بيه ضغط آلي على الموقع.
 """
 
 import json
@@ -104,7 +104,7 @@ def save_login():
         page.wait_for_timeout(120000)
         ctx.storage_state(path=STATE_FILE)
         b.close()
-    print("الجلسة اتحف��ت في", STATE_FILE)
+    print("الجلسة اتحفظت في", STATE_FILE)
 
 
 # ---------- main loop ----------
