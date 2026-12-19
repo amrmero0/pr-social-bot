@@ -74,6 +74,12 @@ def read_page(kind):
         return "محتاج تسطب playwright: pip install playwright && playwright install chromium"
 
     if not os.path.exists(STATE_FILE):
+        js = os.environ.get("PR_STATE_JSON")
+        if js:
+            with open(STATE_FILE, "w", encoding="utf-8") as f:
+                f.write(js)
+
+    if not os.path.exists(STATE_FILE):
         return "مفيش جلسة محفوظة - شغل: python pr_bot.py --save-login"
 
     url = {
